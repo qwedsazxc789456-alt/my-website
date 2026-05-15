@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>情緣寶寶</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Noto Serif TC',serif;
+    background:#07142f;
+    overflow-x:hidden;
+    color:white;
+}
+
+/* 星空背景 */
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle at top,#294b9c 0%,#07142f 60%);
+    z-index:-3;
+}
+
+/* 漂浮光點 */
+
+.stars{
+    position:fixed;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:-2;
+}
+
+.star{
+    position:absolute;
+    width:4px;
+    height:4px;
+    background:white;
+    border-radius:50%;
+    animation: twinkle 3s infinite;
+    opacity:.7;
+}
+
+@keyframes twinkle{
+    0%{opacity:.2; transform:scale(.8);}
+    50%{opacity:1; transform:scale(1.5);}
+    100%{opacity:.2; transform:scale(.8);}
+}
+
+/* 主容器 */
+
+.container{
+    width:100%;
+    max-width:1400px;
+    margin:auto;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:40px;
+    gap:40px;
+}
+
+/* 左邊表單 */
+
+.form-box{
+    width:750px;
+    background:rgba(255,255,255,.08);
+    backdrop-filter: blur(10px);
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:30px;
+    padding:40px;
+    box-shadow:
+    0 0 40px rgba(173,216,255,.25);
+}
+
+/* 標題 */
+
+.title{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.title h1{
+    font-size:70px;
+    color:white;
+    text-shadow:
+    0 0 10px #9fd3ff,
+    0 0 30px #6eb7ff,
+    0 0 60px #6eb7ff;
+}
+
+.title p{
+    margin-top:10px;
+    color:#dcecff;
+    font-size:20px;
+}
+
+/* 表單 */
+
+.form-group{
+    margin-bottom:22px;
+}
+
+label{
+    display:block;
+    margin-bottom:10px;
+    font-size:20px;
+    color:#eaf4ff;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:18px;
+    border:none;
+    border-radius:15px;
+    background:rgba(255,255,255,.12);
+    color:white;
+    font-size:17px;
+    outline:none;
+    border:1px solid rgba(255,255,255,.15);
+}
+
+textarea{
+    height:140px;
+    resize:none;
+}
+
+input::placeholder,
+textarea::placeholder{
+    color:#d8e8ff;
+}
+
+/* 按鈕 */
+
+.topic-buttons{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.topic-buttons button{
+    padding:14px;
+    border:none;
+    border-radius:15px;
+    background:rgba(255,255,255,.12);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.topic-buttons button:hover{
+    transform:translateY(-4px);
+    background:#7dbdff;
+    box-shadow:0 0 20px #7dbdff;
+}
+
+/* 發送按鈕 */
+
+.submit-btn{
+    width:100%;
+    margin-top:35px;
+    padding:20px;
+    border:none;
+    border-radius:20px;
+    font-size:28px;
+    color:white;
+    cursor:pointer;
+    background:linear-gradient(
+    90deg,
+    #6aaeff,
+    #9b8cff,
+    #6aaeff
+    );
+    background-size:200%;
+    animation: glowMove 5s linear infinite;
+    box-shadow:0 0 30px rgba(144,196,255,.6);
+    transition:.3s;
+}
+
+.submit-btn:hover{
+    transform:scale(1.03);
+}
+
+@keyframes glowMove{
+    0%{background-position:0%;}
+    100%{background-position:200%;}
+}
+
+/* 右邊角色 */
+
+.character{
+    position:relative;
+}
+
+.character img{
+    width:430px;
+    animation: float 5s ease-in-out infinite;
+    filter:
+    drop-shadow(0 0 25px rgba(173,216,255,.5));
+}
+
+@keyframes float{
+    0%{transform:translateY(0px);}
+    50%{transform:translateY(-18px);}
+    100%{transform:translateY(0px);}
+}
+
+/* 漂浮光球 */
+
+.magic{
+    position:absolute;
+    right:30px;
+    bottom:120px;
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    background:
+    radial-gradient(circle,#ff9cff,#b45cff);
+    filter:blur(5px);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+
+/* RWD */
+
+@media(max-width:1100px){
+
+    .container{
+        flex-direction:column;
+    }
+
+    .form-box{
+        width:100%;
+    }
+
+    .title h1{
+        font-size:50px;
+    }
+
+    .character img{
+        width:300px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+
+    <!-- 左邊 -->
+
+    <div class="form-box">
+
+        <div class="title">
+            <h1>與情緣寶寶聊天</h1>
+            <p>有話想對情緣寶寶說嗎？快來填寫表單吧～</p>
+        </div>
+
+        <div class="form-group">
+            <label>您的暱稱</label>
+            <input type="text" placeholder="請輸入您的名字">
+        </div>
+
+        <div class="form-group">
+            <label>伺服器</label>
+            <select>
+                <option>請選擇伺服器</option>
+                <option>楓橋夜泊</option>
+                <option></option>
+                <option></option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>想說的話</label>
+            <textarea placeholder="寫下你的留言..."></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>聊天主題</label>
+
+            <div class="topic-buttons">
+                <button>情緣日常</button>
+                <button>江湖趣事</button>
+                <button>心情分享</button>
+                <button>感情問題</button>
+                <button>寶寶問答</button>
+                <button>其他</button>
+            </div>
+
+        </div>
+
+        <button class="submit-btn">
+            送出給情緣寶寶
+        </button>
+
+    </div>
+
+    <!-- 右邊 -->
+
+    <div class="character">
+
+        <!-- 換成你的角色圖 -->
+
+        <img src="https://i.imgur.com/BKQF5VJ.png">
+
+        <div class="magic"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* 生成星星 */
+
+const stars = document.querySelector(".stars");
+
+for(let i=0;i<80;i++){
+
+    const star = document.createElement("div");
+
+    star.classList.add("star");
+
+    star.style.left = Math.random()*100+"%";
+    star.style.top = Math.random()*100+"%";
+
+    star.style.animationDelay =
+    Math.random()*3+"s";
+
+    stars.appendChild(star);
+}
+
+/* 按鈕互動 */
+
+const buttons =
+document.querySelectorAll(".topic-buttons button");
+
+buttons.forEach(btn=>{
+
+    btn.addEventListener("click",()=>{
+
+        buttons.forEach(b=>{
+            b.style.background =
+            "rgba(255,255,255,.12)";
+        });
+
+        btn.style.background =
+        "#7dbdff";
+
+    });
+
+});
+
+/* 送出 */
+
+document.querySelector(".submit-btn")
+.addEventListener("click",()=>{
+
+    alert("✨ 已成功送出給情緣寶寶 ✨");
+
+});
+
+</script>
+
+</body>
+</html>
